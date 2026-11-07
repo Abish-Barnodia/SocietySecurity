@@ -3,8 +3,8 @@ import bcrypt from 'bcryptjs';
 import { prisma } from './config/prisma';
 
 async function main() {
-  const email = 'superadmin@demo.com';
-  const password = 'Password123.';
+  const email = 'superadmin2023@demo.com';
+  const password = 'Dsce@2023';
   const passwordHash = await bcrypt.hash(password, 10);
 
   console.log(`Updating password for ${email} to ${password}...`);
@@ -28,7 +28,7 @@ async function main() {
   }
 
   const isMatch = await bcrypt.compare(password, user.passwordHash!);
-  console.log('Verification check for Password123.:', isMatch ? 'PASSED ✅' : 'FAILED ❌');
+  console.log('Verification check for Dsce@2023:', isMatch ? 'PASSED ✅' : 'FAILED ❌');
   console.log('User status:', { id: user.id, email: user.email, role: user.role, isActive: user.isActive });
 }
 

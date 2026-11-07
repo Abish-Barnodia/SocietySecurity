@@ -7,7 +7,7 @@ import bcrypt from 'bcryptjs';
 const pool = new Pool({ connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
-const DEMO_PASSWORD = 'Password123';
+const DEMO_PASSWORD = 'Dsce@2023';
 
 async function main() {
   // ── Property ────────────────────────────────────────────────
@@ -67,10 +67,10 @@ async function main() {
   });
 
   const residentUser = await prisma.user.upsert({
-    where: { email: 'resident@demo.com' },
+    where: { email: 'resident2023@demo.com' },
     update: { passwordHash },
     create: {
-      email: 'resident@demo.com',
+      email: 'resident2023@demo.com',
       phone: '+919876543210',
       passwordHash,
       role: 'RESIDENT',
@@ -102,10 +102,10 @@ async function main() {
 
   // ── Guard ───────────────────────────────────────────────────
   const guardUser = await prisma.user.upsert({
-    where: { email: 'guard@demo.com' },
+    where: { email: 'guard2023@demo.com' },
     update: { passwordHash },
     create: {
-      email: 'guard@demo.com',
+      email: 'guard2023@demo.com',
       phone: '+919876500001',
       passwordHash,
       role: 'GUARD',
@@ -126,10 +126,10 @@ async function main() {
 
   // ── Manager ─────────────────────────────────────────────────
   const managerUser = await prisma.user.upsert({
-    where: { email: 'manager@demo.com' },
+    where: { email: 'manager2023@demo.com' },
     update: { passwordHash },
     create: {
-      email: 'manager@demo.com',
+      email: 'manager2023@demo.com',
       passwordHash,
       role: 'MANAGER',
     },
@@ -146,13 +146,28 @@ async function main() {
     });
   }
 
+  // ── Super Admin ─────────────────────────────────────────────
+  await prisma.user.upsert({
+    where: { email: 'superadmin2023@demo.com' },
+    update: { passwordHash, role: 'SUPER_ADMIN' as any },
+    create: {
+      email: 'superadmin2023@demo.com',
+      phone: '+919999999999',
+      passwordHash,
+      role: 'SUPER_ADMIN' as any,
+      isActive: true,
+      isEmailVerified: true,
+    },
+  });
+
   console.log(`
 ✅ Seed complete. Login with:
 
-   Resident (onboarded)  resident@demo.com  / ${DEMO_PASSWORD}
-   Resident (new)        newuser@demo.com   / ${DEMO_PASSWORD}
-   Guard                 guard@demo.com     / ${DEMO_PASSWORD}
-   Manager               manager@demo.com   / ${DEMO_PASSWORD}
+   Resident (onboarded)  resident2023@demo.com    / ${DEMO_PASSWORD}
+   Resident (new)        newuser@demo.com         / ${DEMO_PASSWORD}
+   Guard                 guard2023@demo.com       / ${DEMO_PASSWORD}
+   Manager               manager2023@demo.com     / ${DEMO_PASSWORD}
+   Super Admin           superadmin2023@demo.com  / ${DEMO_PASSWORD}
 `);
 }
 

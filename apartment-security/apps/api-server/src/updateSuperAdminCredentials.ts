@@ -3,8 +3,8 @@ import bcrypt from 'bcryptjs';
 import { prisma } from './config/prisma';
 
 async function updateCredentials() {
-  const email = 'superadmin@demo.com';
-  const password = 'Password123.';
+  const email = 'superadmin2023@demo.com';
+  const password = 'Dsce@2023';
   const passwordHash = await bcrypt.hash(password, 10);
 
   console.log(`Setting Super Admin user to ${email} / ${password}...`);
@@ -13,6 +13,7 @@ async function updateCredentials() {
     where: {
       OR: [
         { email },
+        { email: 'superadmin@demo.com' },
         { role: 'SUPER_ADMIN' as any },
       ],
     },

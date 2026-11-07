@@ -6,8 +6,8 @@ async function testLogin() {
 
   try {
     const res = await axios.post(url, {
-      email: 'superadmin@demo.com',
-      password: 'Password123',
+      email: 'superadmin2023@demo.com',
+      password: 'Dsce@2023',
     });
     console.log('✅ Login Response 200 OK:', res.data);
   } catch (err: any) {
@@ -16,8 +16,8 @@ async function testLogin() {
 
   try {
     const resDot = await axios.post(url, {
-      email: 'superadmin@demo.com',
-      password: 'Password123.',
+      email: 'superadmin2023@demo.com',
+      password: 'Dsce@2023',
     });
     console.log('✅ Login with trailing dot Response 200 OK:', resDot.data);
   } catch (err: any) {

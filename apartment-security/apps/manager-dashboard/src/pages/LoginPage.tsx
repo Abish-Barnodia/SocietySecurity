@@ -35,7 +35,7 @@ export default function LoginPage() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="manager@demo.com"
+          placeholder="manager2023@demo.com"
           autoComplete="username"
         />
 

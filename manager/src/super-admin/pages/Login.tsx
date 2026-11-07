@@ -236,7 +236,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
                     color: '#0F172A',
                     borderColor: error ? '#FDA4AF' : '#CBD5E1',
                   }}
-                  placeholder="superadmin@demo.com"
+                  placeholder="superadmin2023@demo.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);

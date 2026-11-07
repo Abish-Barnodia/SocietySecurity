@@ -3,8 +3,8 @@ import bcrypt from 'bcryptjs';
 import { prisma } from './config/prisma';
 
 async function fixPassword() {
-  const email = 'superadmin@demo.com';
-  const password = 'Password123';
+  const email = 'superadmin2023@demo.com';
+  const password = 'Dsce@2023';
   const passwordHash = await bcrypt.hash(password, 10);
 
   console.log(`Setting password to "${password}" for ${email}...`);
@@ -14,7 +14,7 @@ async function fixPassword() {
       email: { equals: email, mode: 'insensitive' },
     },
     data: {
-      email: 'superadmin@demo.com',
+      email: 'superadmin2023@demo.com',
       passwordHash,
       role: 'SUPER_ADMIN' as any,
       isActive: true,
@@ -33,8 +33,7 @@ async function fixPassword() {
     isActive: user?.isActive,
   });
 
-  console.log('Test "Password123":', await bcrypt.compare('Password123', user?.passwordHash || ''));
-  console.log('Test "Password123.":', await bcrypt.compare('Password123.', user?.passwordHash || ''));
+  console.log('Test "Dsce@2023":', await bcrypt.compare('Dsce@2023', user?.passwordHash || ''));
 }
 
 fixPassword()

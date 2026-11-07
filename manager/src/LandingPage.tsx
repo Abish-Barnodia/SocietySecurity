@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Icon as IconifyIcon } from '@iconify/react';
 import { API_BASE } from './config';
 import { INDIAN_STATES, getCitiesForState, findStateForCity } from './indiaLocations';
 
-// ─── Iconify CDN icon component (ponytail: no npm install needed) ─────────────
+// ponytail: Use bundled offline SVG icons instead of broken external CDN <img /> tags
 const Icon = ({ icon, size = 24, color = 'currentColor', style }: {
   icon: string; size?: number; color?: string; style?: React.CSSProperties;
 }) => (
-  <img
-    src={`https://api.iconify.design/${icon}.svg?color=${encodeURIComponent(color)}`}
-    width={size} height={size}
-    style={{ display: 'inline-block', flexShrink: 0, ...style }}
-    alt=""
+  <IconifyIcon
+    icon={icon}
+    width={size}
+    height={size}
+    style={{ display: 'inline-block', flexShrink: 0, color, ...style }}
   />
 );
 

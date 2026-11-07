@@ -13,114 +13,73 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-      /* Pre-mount Instant Skeleton Loading Screen */
-      .premount-skeleton {
-        display: flex;
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #060a09;
+        color: #ffffff;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         min-height: 100vh;
-        background: #F8FAFC;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #64748B;
-        overflow: hidden;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
       }
-      .premount-sidebar {
-        width: 250px;
-        background: #111817;
-        padding: 24px 18px;
+      #root {
+        min-height: 100vh;
+        width: 100%;
+      }
+      /* Clean brand splash screen shown only during initial script parse — never flashes a wrong role/skeleton */
+      .initial-splash {
+        min-height: 100vh;
+        width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 20px;
-        box-sizing: border-box;
-      }
-      .premount-main {
-        flex: 1;
-        padding: 24px 32px;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        box-sizing: border-box;
-        background: #F8FAFC;
-      }
-      .premount-shimmer {
-        background: linear-gradient(90deg, #E2E8F0 0%, #F1F5F9 50%, #E2E8F0 100%);
-        background-size: 200% 100%;
-        animation: premount-anim 1.5s infinite ease-in-out;
-        border-radius: 6px;
-      }
-      .premount-sidebar-shimmer {
-        background: linear-gradient(90deg, #1C2321 0%, #2A3431 50%, #1C2321 100%);
-        background-size: 200% 100%;
-        animation: premount-anim 1.5s infinite ease-in-out;
-        border-radius: 6px;
-      }
-      @keyframes premount-anim {
-        0% { background-position: 200% 0; }
-        100% { background-position: -200% 0; }
-      }
-      .premount-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 40%, rgba(0, 200, 150, 0.12) 0%, rgba(6, 10, 9, 0.98) 70%);
         gap: 16px;
       }
-      .premount-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
-        padding: 20px;
+      .initial-splash-shield {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #00C896 0%, #00A67C 100%);
         display: flex;
-        flex-direction: column;
-        gap: 12px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 24px rgba(0, 200, 150, 0.4);
+        animation: splash-pulse 1.8s infinite ease-in-out;
       }
-      @media (max-width: 768px) {
-        .premount-sidebar { display: none; }
-        .premount-main { padding: 16px; }
+      .initial-splash-title {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+      }
+      .initial-splash-subtitle {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        color: #00C896;
+        text-transform: uppercase;
+      }
+      @keyframes splash-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(0, 200, 150, 0.35); }
+        50% { transform: scale(1.04); box-shadow: 0 8px 30px rgba(0, 200, 150, 0.55); }
       }
     </style>
   </head>
   <body>
     <div id="root">
-      <div class="premount-skeleton">
-        <div class="premount-sidebar">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-            <div class="premount-sidebar-shimmer" style="width: 36px; height: 36px; border-radius: 8px;"></div>
-            <div class="premount-sidebar-shimmer" style="width: 120px; height: 20px;"></div>
-          </div>
-          <div class="premount-sidebar-shimmer" style="width: 100%; height: 38px; border-radius: 8px;"></div>
-          <div class="premount-sidebar-shimmer" style="width: 100%; height: 38px; border-radius: 8px;"></div>
-          <div class="premount-sidebar-shimmer" style="width: 100%; height: 38px; border-radius: 8px;"></div>
-          <div class="premount-sidebar-shimmer" style="width: 100%; height: 38px; border-radius: 8px;"></div>
-          <div class="premount-sidebar-shimmer" style="width: 100%; height: 38px; border-radius: 8px;"></div>
+      <div class="initial-splash">
+        <div class="initial-splash-shield">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
         </div>
-        <div class="premount-main">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div class="premount-shimmer" style="width: 220px; height: 24px;"></div>
-              <div class="premount-shimmer" style="width: 320px; height: 14px;"></div>
-            </div>
-            <div class="premount-shimmer" style="width: 90px; height: 36px; border-radius: 8px;"></div>
-          </div>
-          <div class="premount-cards">
-            <div class="premount-card">
-              <div class="premount-shimmer" style="width: 80px; height: 12px;"></div>
-              <div class="premount-shimmer" style="width: 60px; height: 28px;"></div>
-            </div>
-            <div class="premount-card">
-              <div class="premount-shimmer" style="width: 90px; height: 12px;"></div>
-              <div class="premount-shimmer" style="width: 70px; height: 28px;"></div>
-            </div>
-            <div class="premount-card">
-              <div class="premount-shimmer" style="width: 100px; height: 12px;"></div>
-              <div class="premount-shimmer" style="width: 50px; height: 28px;"></div>
-            </div>
-            <div class="premount-card">
-              <div class="premount-shimmer" style="width: 85px; height: 12px;"></div>
-              <div class="premount-shimmer" style="width: 65px; height: 28px;"></div>
-            </div>
-          </div>
-          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 24px; flex: 1; min-height: 280px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-            <div class="premount-shimmer" style="width: 180px; height: 20px;"></div>
-            <div class="premount-shimmer" style="width: 100%; flex: 1; min-height: 180px; border-radius: 8px;"></div>
-          </div>
+        <div style="text-align: center;">
+          <div class="initial-splash-title">SecureGate</div>
+          <div class="initial-splash-subtitle">Smart Society Platform</div>
         </div>
       </div>
     </div>

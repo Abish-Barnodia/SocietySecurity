@@ -68,12 +68,17 @@ const App: React.FC = () => {
   // deep in a guard's profile actually remounts it back to the roster -
   // activeTab alone wouldn't change in that case, so nothing would happen.
   const [navResetToken, setNavResetToken] = useState(0);
+
+  // Synchronous session check:
+  // If there is no token/user in localStorage, we know immediately that the visitor
+  // is unauthenticated. Initializing authChecked to true on frame 1 prevents an interim
+  // blank/loading screen from flashing before rendering the Landing Page on '/'.
+  const hasInitialSession = typeof window !== 'undefined' &&
+    !!(localStorage.getItem('accessToken') || localStorage.getItem('superadmin_token')) &&
+    !!localStorage.getItem('user');
+
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  // Gates the very first render: stays false until the stored token (if any)
-  // has actually been checked, so a stale/invalidated localStorage token
-  // can't flash the whole Dashboard shell before its own data fetches 401
-  // and bounce back to Login — see the effect below.
-  const [authChecked, setAuthChecked] = useState(false);
+  const [authChecked, setAuthChecked] = useState(!hasInitialSession);
   const [fullProfile, setFullProfile] = useState<any>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   // alertId -> status, kept live via socket so the sidebar badge moves the
@@ -220,8 +225,32 @@ const App: React.FC = () => {
 
   if (!authChecked) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--bg-app, #F8FAFC)' }}>
-        <Icon name="loader-2" className="spin" size={32} color="var(--primary)" />
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100vh',
+        background: '#060A09',
+        color: '#ffffff',
+        gap: 16,
+      }}>
+        <div style={{
+          width: 50,
+          height: 50,
+          borderRadius: 14,
+          background: 'linear-gradient(135deg, #00C896 0%, #00A67C 100%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 4px 20px rgba(0, 200, 150, 0.4)',
+        }}>
+          <Icon name="shield-check" size={26} color="#ffffff" />
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#94A3B8', fontSize: 13, fontWeight: 500 }}>
+          <Icon name="loader-2" className="spin" size={16} color="#00C896" />
+          <span>Verifying session…</span>
+        </div>
       </div>
     );
   }

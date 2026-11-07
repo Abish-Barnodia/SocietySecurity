@@ -362,7 +362,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
   ];
 
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", color: '#0f172a', overflowX: 'hidden', background: '#fff' }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", color: '#0f172a', overflowX: 'hidden', background: '#060a09' }}>
 
       {/* ── NAVBAR ── */}
       <nav style={{

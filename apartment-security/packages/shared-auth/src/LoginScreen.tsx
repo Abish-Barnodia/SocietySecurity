@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from './AuthContext';
 import api from './api';
+import tokenStorage from './tokenStorage';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const colors = {
@@ -69,11 +70,32 @@ export default function LoginScreen({
   const turn = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
 
+  // ponytail: Instant 0ms load from cached storage + immediate fresh background refresh
+  useEffect(() => {
+    tokenStorage.getItemAsync('sg_cached_societies').then((cached) => {
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setSocieties(parsed);
+          }
+        } catch {}
+      }
+    });
+  }, []);
+
   const fetchSocieties = React.useCallback(() => {
-    setLoadingSocieties(true);
-    api.get('/auth/societies')
+    setLoadingSocieties((prev) => societies.length === 0);
+    api.get('/auth/societies', {
+      params: { _t: Date.now() },
+      headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' },
+    })
       .then((res) => {
-        setSocieties(res.data?.data ?? []);
+        const list = res.data?.data ?? [];
+        if (Array.isArray(list) && list.length > 0) {
+          setSocieties(list);
+          tokenStorage.setItemAsync('sg_cached_societies', JSON.stringify(list)).catch(() => {});
+        }
       })
       .catch((err) => {
         console.warn('Failed to load societies list:', err);
@@ -81,7 +103,7 @@ export default function LoginScreen({
       .finally(() => {
         setLoadingSocieties(false);
       });
-  }, []);
+  }, [societies.length]);
 
   useEffect(() => {
     fetchSocieties();

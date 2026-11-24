@@ -157,7 +157,10 @@ export default function ResidentRegistrationFlow({ onCompleteRegistration, onGoT
   const fetchSocieties = async () => {
     setLoadingSocieties(true);
     try {
-      const res = await api.get('/auth/societies');
+      const res = await api.get('/auth/societies', {
+        params: { _t: Date.now() },
+        headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' },
+      });
       if (res.data?.data && res.data.data.length > 0) {
         setSocietiesList(res.data.data);
         const currentInList = res.data.data.find((s: any) => s.name === selectedSociety || s.id === selectedPropertyId);
@@ -181,6 +184,13 @@ export default function ResidentRegistrationFlow({ onCompleteRegistration, onGoT
   useEffect(() => {
     fetchSocieties();
   }, []);
+
+  // ponytail: Re-fetch latest approved societies when opening the society selection modal
+  useEffect(() => {
+    if (societyModalVisible) {
+      fetchSocieties();
+    }
+  }, [societyModalVisible]);
 
   const [uploadingDoc, setUploadingDoc] = useState(false);
 

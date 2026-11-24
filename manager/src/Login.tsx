@@ -66,13 +66,16 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   }, []);
 
   // Load public registered societies
-  // ponytail: stale-while-revalidate - background refresh without blocking UI
+  // ponytail: stale-while-revalidate - instant 0ms cached load + immediate background refresh without blocking UI
   const fetchSocieties = async (forceLoading = false) => {
     if (forceLoading || societies.length === 0) {
       setSocietiesLoading(true);
     }
     try {
-      const res = await fetch(`${API_BASE}/auth/societies`);
+      const res = await fetch(`${API_BASE}/auth/societies?_t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+      });
       const data = await res.json();
       if (res.ok && Array.isArray(data.data)) {
         setSocieties(data.data);
@@ -106,14 +109,18 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   useEffect(() => {
     fetchSocieties();
+    // Refresh when user returns to login tab after approving in super admin
+    const onFocus = () => fetchSocieties();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, []);
 
-  // When dropdown opens, only re-fetch if list is empty or had error
+  // When dropdown opens, always background-fetch to show newly approved societies immediately
   useEffect(() => {
-    if (isDropdownOpen && (societies.length === 0 || societyLoadError)) {
-      fetchSocieties(true);
+    if (isDropdownOpen) {
+      fetchSocieties(societies.length === 0);
     }
-  }, [isDropdownOpen, societies.length, societyLoadError]);
+  }, [isDropdownOpen]);
 
   // Close dropdown on outside click
   useEffect(() => {

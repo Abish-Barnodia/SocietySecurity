@@ -13,6 +13,7 @@ import {
   sendManagerCredentialsEmail,
 } from '../../utils/email.service';
 import { uploadBuffer } from '../../utils/objectStorage.util';
+import { invalidateSocietiesCache } from '../auth/auth.controller';
 
 const ALLOWED_DEMO_DOC_MIME = /^(image\/|application\/pdf$|application\/msword$|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document$)/;
 
@@ -479,6 +480,9 @@ export const approveAndProvision = async (req: Request, res: Response, next: Nex
     } catch (e) {
       // Non-blocking error
     }
+
+    // ponytail: Invalidate public societies cache immediately so the newly approved society appears in login dropdown with 0 delay
+    await invalidateSocietiesCache();
 
     // ponytail: auto-dispatch manager credentials email upon approval and ensure socket finishes transmission
     try {

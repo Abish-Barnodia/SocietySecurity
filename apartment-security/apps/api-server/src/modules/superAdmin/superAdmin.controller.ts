@@ -5,6 +5,7 @@ import { prisma } from '../../config/prisma';
 import { sendSuccess } from '../../utils/response.util';
 import { AppError } from '../../middlewares/error.middleware';
 import { Role, SocietyStatus, DemoRequestStatus } from '@prisma/client';
+import { invalidateSocietiesCache } from '../auth/auth.controller';
 
 export const getPlatformStats = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -451,6 +452,9 @@ export const createSociety = async (req: Request, res: Response, next: NextFunct
       // Non-blocking
     }
 
+    // ponytail: Invalidate public societies cache so newly created society appears in login dropdown immediately
+    await invalidateSocietiesCache();
+
     return sendSuccess(res, 201, 'Society created successfully', {
       society: result.property,
       manager: result.manager,
@@ -514,6 +518,9 @@ export const updateSocietyStatus = async (req: Request, res: Response, next: Nex
       // Non-blocking
     }
 
+    // ponytail: Invalidate public societies cache so activation/suspension reflects immediately in login dropdown
+    await invalidateSocietiesCache();
+
     return sendSuccess(res, 200, `Society status updated to ${status}`, updated);
   } catch (error) {
     next(error);
@@ -563,6 +570,9 @@ export const updateSociety = async (req: Request, res: Response, next: NextFunct
         },
       });
     }
+
+    // ponytail: Invalidate public societies cache so name/city changes reflect in login dropdown
+    await invalidateSocietiesCache();
 
     return sendSuccess(res, 200, 'Society updated successfully', updated);
   } catch (error) {

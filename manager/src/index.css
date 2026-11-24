@@ -1,6 +1,6 @@
 :root {
-  --primary: #00C896;
-  --primary-hover: #00A67C;
+  --primary: #10B981;
+  --primary-hover: #059669;
   --primary-bg: #E6F9F4;
   --bg-sidebar: #111817;
   --bg-sidebar-hover: #1C2321;
@@ -189,8 +189,8 @@ html, body {
 
 .nav-item.active {
   background: linear-gradient(90deg, rgba(0,200,150,0.12) 0%, rgba(0,200,150,0.04) 100%);
-  color: #00C896;
-  border-left-color: #00C896;
+  color: #10B981;
+  border-left-color: #10B981;
   font-weight: 600;
 }
 
@@ -899,7 +899,7 @@ html, body {
 .login-right-side .form-input:focus,
 .login-right-side input:focus {
   background-color: #FFFFFF !important;
-  border-color: #00C896 !important;
+  border-color: #10B981 !important;
 }
 
 /* ── Responsive: Tablet (≤ 1024px) ── */

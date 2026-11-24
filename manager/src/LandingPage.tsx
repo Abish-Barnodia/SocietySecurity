@@ -78,9 +78,9 @@ function useFadeIn() {
 const GreenIconCircle = ({ icon, size = 44 }: { icon: string; size?: number }) => (
   <div style={{
     width: size, height: size, borderRadius: size / 3,
-    background: 'linear-gradient(135deg, #00C896 0%, #00A67C 100%)',
+    background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    boxShadow: '0 4px 14px rgba(0,200,150,0.35)', flexShrink: 0,
+    boxShadow: '0 4px 14px rgba(249,115,22,0.35)', flexShrink: 0,
   }}>
     <Icon icon={icon} size={size * 0.48} color="white" />
   </div>
@@ -289,7 +289,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
           contact: formattedPhone,
         },
         theme: {
-          color: '#00A67C',
+          color: '#059669',
         },
         modal: {
           ondismiss: () => {
@@ -363,25 +363,25 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
   ];
 
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", color: '#0f172a', overflowX: 'hidden', background: '#060a09' }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", color: '#0f172a', overflowX: 'hidden', background: '#070D07' }}>
 
       {/* ── NAVBAR ── */}
       <nav style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
         background: scrolled ? 'rgba(255,255,255,0.97)' : 'rgba(255,255,255,0.15)',
         backdropFilter: 'blur(14px)',
-        borderBottom: scrolled ? '1px solid #e8f3ee' : '1px solid rgba(255,255,255,0.2)',
-        boxShadow: scrolled ? '0 2px 20px rgba(0,120,80,0.08)' : 'none',
+        borderBottom: scrolled ? '1px solid #E2E8F0' : '1px solid rgba(255,255,255,0.2)',
+        boxShadow: scrolled ? '0 2px 20px rgba(5,150,105,0.08)' : 'none',
         transition: 'all 0.3s ease', padding: '0 24px',
       }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', height: 68 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1 }}>
-            <div style={{ background: 'linear-gradient(135deg,#00C896,#00A67C)', padding: 8, borderRadius: 10, boxShadow: '0 3px 10px rgba(0,200,150,0.3)' }}>
+            <div style={{ background: 'linear-gradient(135deg,#EA580C,#F97316)', padding: 8, borderRadius: 10, boxShadow: '0 3px 10px rgba(249,115,22,0.3)' }}>
               <Icon icon="lucide:shield-check" size={20} color="white" />
             </div>
             <div>
               <div style={{ fontWeight: 800, fontSize: 17, color: scrolled ? '#0f172a' : 'white', letterSpacing: '-0.4px', lineHeight: 1.1, transition: 'color 0.3s' }}>SecureGate</div>
-              <div style={{ fontSize: 10, color: '#00C896', fontWeight: 600, letterSpacing: '0.3px' }}>Safer Societies, Smarter Communities</div>
+              <div style={{ fontSize: 10, color: '#10B981', fontWeight: 600, letterSpacing: '0.3px' }}>Safer Societies, Smarter Communities</div>
             </div>
           </div>
 
@@ -392,7 +392,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 color: scrolled ? '#374151' : 'rgba(255,255,255,0.9)', cursor: 'pointer',
                 padding: '6px 14px', borderRadius: 8, transition: 'all 0.2s',
               }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#00C896'; e.currentTarget.style.background = 'rgba(0,200,150,0.1)'; }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#10B981'; e.currentTarget.style.background = 'rgba(16,185,129,0.1)'; }}
                 onMouseLeave={e => { e.currentTarget.style.color = scrolled ? '#374151' : 'rgba(255,255,255,0.9)'; e.currentTarget.style.background = 'none'; }}
               >{l.label}</button>
             ))}
@@ -400,21 +400,21 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginLeft: 16 }}>
             <button className="lp-hide-mobile" onClick={onGoToLogin} style={{
-              background: 'none', border: `1.5px solid ${scrolled ? '#00C896' : 'rgba(255,255,255,0.6)'}`,
-              color: scrolled ? '#00A67C' : 'white',
+              background: 'none', border: `1.5px solid ${scrolled ? '#10B981' : 'rgba(255,255,255,0.6)'}`,
+              color: scrolled ? '#059669' : 'white',
               padding: '9px 18px', borderRadius: 9, fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
             }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,200,150,0.1)'; }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(16,185,129,0.1)'; }}
               onMouseLeave={e => { e.currentTarget.style.background = 'none'; }}
             >Sign In</button>
             
             <button onClick={openDemo} style={{
-              background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none',
+              background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none',
               padding: '9px 20px', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer',
-              boxShadow: '0 3px 10px rgba(0,200,150,0.35)', transition: 'all 0.2s', whiteSpace: 'nowrap',
+              boxShadow: '0 3px 10px rgba(249,115,22,0.35)', transition: 'all 0.2s', whiteSpace: 'nowrap',
             }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(0,200,150,0.4)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 3px 10px rgba(0,200,150,0.35)'; }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(249,115,22,0.4)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 3px 10px rgba(249,115,22,0.35)'; }}
             >Book a Demo</button>
             
             <button className="lp-hamburger" onClick={() => setMenuOpen(o => !o)} style={{
@@ -439,10 +439,10 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               top: 'calc(100% + 8px)',
               right: 20,
               width: 230,
-              background: 'rgba(8, 28, 20, 0.78)',
+              background: 'rgba(12, 26, 12, 0.78)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
-              border: '1px solid rgba(0, 200, 150, 0.28)',
+              border: '1px solid rgba(16, 185, 129, 0.28)',
               borderRadius: 16,
               boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset',
               padding: '10px 8px',
@@ -469,8 +469,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                       transition: 'all 0.15s ease',
                     }}
                     onMouseEnter={e => {
-                      e.currentTarget.style.background = 'rgba(0, 200, 150, 0.18)';
-                      e.currentTarget.style.color = '#00E5AA';
+                      e.currentTarget.style.background = 'rgba(16, 185, 129, 0.18)';
+                      e.currentTarget.style.color = '#F97316';
                     }}
                     onMouseLeave={e => {
                       e.currentTarget.style.background = 'none';
@@ -489,7 +489,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   onClick={() => { setMenuOpen(false); onGoToLogin(); }}
                   style={{
                     background: 'rgba(255, 255, 255, 0.08)',
-                    border: '1px solid rgba(0, 200, 150, 0.35)',
+                    border: '1px solid rgba(249, 115, 22, 0.35)',
                     color: '#ffffff',
                     padding: '8px 12px',
                     borderRadius: 8,
@@ -498,7 +498,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     cursor: 'pointer',
                     transition: 'all 0.15s',
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0, 200, 150, 0.2)'; }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(16, 185, 129, 0.2)'; }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'; }}
                 >
                   Sign In to Portal
@@ -506,7 +506,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 <button
                   onClick={() => { setMenuOpen(false); openDemo(); }}
                   style={{
-                    background: 'linear-gradient(135deg, #00C896, #00A67C)',
+                    background: 'linear-gradient(135deg, #F97316, #EA580C)',
                     color: 'white',
                     border: 'none',
                     padding: '9px 12px',
@@ -514,7 +514,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    boxShadow: '0 3px 10px rgba(0, 200, 150, 0.3)',
+                    boxShadow: '0 3px 10px rgba(249, 115, 22, 0.3)',
                     transition: 'all 0.15s',
                   }}
                   onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.08)'; }}
@@ -539,12 +539,12 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
         {/* Gradient overlay */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(105deg, rgba(0,28,17,0.88) 0%, rgba(0,38,24,0.75) 40%, rgba(0,25,16,0.45) 75%, rgba(0,15,10,0.25) 100%)',
+          background: 'linear-gradient(105deg, rgba(12,26,12,0.88) 0%, rgba(12,38,12,0.75) 40%, rgba(12,25,12,0.45) 75%, rgba(7,18,7,0.25) 100%)',
         }} />
         {/* Subtle green grid texture */}
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: 'linear-gradient(rgba(0,200,150,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,150,0.06) 1px,transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(16,185,129,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.06) 1px,transparent 1px)',
           backgroundSize: '48px 48px', pointerEvents: 'none',
         }} />
 
@@ -553,32 +553,32 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
             {/* Badge */}
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
-              background: 'rgba(0,200,150,0.18)', color: '#a7f3d0',
+              background: 'rgba(16,185,129,0.18)', color: '#FED7AA',
               padding: '7px 16px', borderRadius: 30, fontSize: 12, fontWeight: 700,
-              marginBottom: 28, border: '1px solid rgba(0,200,150,0.3)', backdropFilter: 'blur(8px)',
+              marginBottom: 28, border: '1px solid rgba(249,115,22,0.3)', backdropFilter: 'blur(8px)',
             }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#00C896', display: 'inline-block', boxShadow: '0 0 0 3px rgba(0,200,150,0.3)' }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#10B981', display: 'inline-block', boxShadow: '0 0 0 3px rgba(249,115,22,0.3)' }} />
               Smart Security. Stronger Communities.
             </div>
 
             <h1 style={{ fontSize: 'clamp(38px,5.5vw,66px)', fontWeight: 900, lineHeight: 1.05, letterSpacing: '-2px', marginBottom: 22, color: 'white' }}>
               A Safer Society<br />
-              <span style={{ color: '#00C896' }}>Starts Here</span>
+              <span style={{ color: '#10B981' }}>Starts Here</span>
             </h1>
 
             <p style={{ fontSize: 18, lineHeight: 1.75, color: 'rgba(255,255,255,0.78)', marginBottom: 40, maxWidth: 520 }}>
-              An all-in-one security and community management platform for modern residential societies — empowering <strong style={{ color: '#a7f3d0' }}>Managers</strong>, <strong style={{ color: '#a7f3d0' }}>Guards</strong> and <strong style={{ color: '#a7f3d0' }}>Residents</strong> to live safer and smarter.
+              An all-in-one security and community management platform for modern residential societies — empowering <strong style={{ color: '#FED7AA' }}>Managers</strong>, <strong style={{ color: '#FED7AA' }}>Guards</strong> and <strong style={{ color: '#FED7AA' }}>Residents</strong> to live safer and smarter.
             </p>
 
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 40 }}>
               <button onClick={openDemo} style={{
-                background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none',
+                background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none',
                 padding: '16px 36px', borderRadius: 12, fontSize: 16, fontWeight: 700,
-                cursor: 'pointer', boxShadow: '0 6px 22px rgba(0,200,150,0.5)',
+                cursor: 'pointer', boxShadow: '0 6px 22px rgba(249,115,22,0.5)',
                 display: 'flex', alignItems: 'center', gap: 10, transition: 'all 0.25s',
               }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(0,200,150,0.55)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 6px 22px rgba(0,200,150,0.5)'; }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(249,115,22,0.55)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 6px 22px rgba(249,115,22,0.5)'; }}
               >
                 Book a Demo <Icon icon="lucide:arrow-right" size={17} color="white" />
               </button>
@@ -592,7 +592,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 { t: 'Smarter Management', i: 'lucide:bar-chart-3' },
               ].map(b => (
                 <div key={b.t} style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'rgba(255,255,255,0.85)', fontSize: 13, fontWeight: 600 }}>
-                  <Icon icon={b.i} size={16} color="#00C896" />
+                  <Icon icon={b.i} size={16} color="#10B981" />
                   {b.t}
                 </div>
               ))}
@@ -605,11 +605,11 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       <section id="lp-portals" style={{ padding: '100px 24px', background: '#fff' }}>
         <div ref={ref1} className="lp-fade-in" style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 60 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e8f8f1', color: '#1a6b4a', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
-              <Icon icon="lucide:layers" size={13} color="#00A67C" /> Our Solutions
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FFF7ED', color: '#9A3412', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
+              <Icon icon="lucide:layers" size={13} color="#059669" /> Our Solutions
             </div>
             <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', fontWeight: 800, letterSpacing: '-0.8px', marginBottom: 14 }}>
-              Everything Your Society Needs,<br /><span style={{ color: '#00A67C' }}>In One Platform</span>
+              Everything Your Society Needs,<br /><span style={{ color: '#059669' }}>In One Platform</span>
             </h2>
             <p style={{ fontSize: 16, color: '#64748b', maxWidth: 500, margin: '0 auto' }}>One connected ecosystem for managers, guards and residents.</p>
           </div>
@@ -654,12 +654,12 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               },
             ].map(card => (
               <div key={card.title} className="lp-portal-card" style={{
-                borderRadius: 20, overflow: 'hidden', border: '1px solid #e2f0ea',
-                boxShadow: '0 4px 24px rgba(0,100,60,0.06)', background: 'white',
+                borderRadius: 20, overflow: 'hidden', border: '1px solid #F1F5F9',
+                boxShadow: '0 4px 24px rgba(5,150,105,0.06)', background: 'white',
                 transition: 'transform 0.3s, box-shadow 0.3s',
               }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-6px)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 20px 50px rgba(0,100,60,0.14)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 4px 24px rgba(0,100,60,0.06)'; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-6px)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 20px 50px rgba(5,150,105,0.14)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 4px 24px rgba(5,150,105,0.06)'; }}
               >
                 <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
                   <img src={card.img} alt={card.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.5s' }}
@@ -667,7 +667,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
                   />
                   <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.28) 0%, transparent 55%)' }} />
-                  <span style={{ position: 'absolute', top: 14, right: 14, background: 'rgba(255,255,255,0.92)', color: '#00A67C', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20 }}>{card.badge}</span>
+                  <span style={{ position: 'absolute', top: 14, right: 14, background: 'rgba(255,255,255,0.92)', color: '#059669', fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 20 }}>{card.badge}</span>
                 </div>
                 <div style={{ padding: '24px 24px 28px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
@@ -678,18 +678,18 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 24 }}>
                     {card.features.map(f => (
                       <div key={f.t} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: '#334155', fontWeight: 500 }}>
-                        <Icon icon={f.i} size={15} color="#00A67C" />
+                        <Icon icon={f.i} size={15} color="#059669" />
                         {f.t}
                       </div>
                     ))}
                   </div>
                   <button onClick={card.onClick} style={{
-                    width: '100%', background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none',
+                    width: '100%', background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none',
                     padding: '12px', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer',
-                    boxShadow: '0 3px 12px rgba(0,200,150,0.3)', transition: 'all 0.2s',
+                    boxShadow: '0 3px 12px rgba(249,115,22,0.3)', transition: 'all 0.2s',
                   }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(0,200,150,0.45)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 3px 12px rgba(0,200,150,0.3)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(249,115,22,0.45)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 3px 12px rgba(249,115,22,0.3)'; }}
                   >{card.cta} →</button>
                 </div>
               </div>
@@ -702,8 +702,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       <section id="lp-how" style={{ padding: '100px 24px', background: '#f8fafc' }}>
         <div ref={ref2} className="lp-fade-in" style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 60 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e8f8f1', color: '#1a6b4a', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
-              <Icon icon="lucide:workflow" size={13} color="#00A67C" /> Getting Started
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FFF7ED', color: '#9A3412', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
+              <Icon icon="lucide:workflow" size={13} color="#059669" /> Getting Started
             </div>
             <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', fontWeight: 800, letterSpacing: '-0.8px', marginBottom: 14 }}>
               How SecureGate Works
@@ -717,8 +717,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               { step: '02', title: 'Setup & Provision', desc: 'Our team provisions your workspace, configures entry gates and manager access.', icon: 'lucide:settings-2' },
               { step: '03', title: 'Go Live', desc: 'Deploy the Guard App and onboard residents for safe, intelligent community access.', icon: 'lucide:rocket' },
             ].map(s => (
-              <div key={s.step} style={{ background: 'white', padding: '36px 28px', borderRadius: 20, border: '1px solid #e2f0ea', boxShadow: '0 4px 20px rgba(0,100,60,0.05)', position: 'relative' }}>
-                <span style={{ position: 'absolute', top: 20, right: 24, fontSize: 36, fontWeight: 900, color: '#e2f0ea' }}>{s.step}</span>
+              <div key={s.step} style={{ background: 'white', padding: '36px 28px', borderRadius: 20, border: '1px solid #F1F5F9', boxShadow: '0 4px 20px rgba(5,150,105,0.05)', position: 'relative' }}>
+                <span style={{ position: 'absolute', top: 20, right: 24, fontSize: 36, fontWeight: 900, color: '#F1F5F9' }}>{s.step}</span>
                 <div style={{ marginBottom: 20 }}>
                   <GreenIconCircle icon={s.icon} size={48} />
                 </div>
@@ -734,8 +734,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       <section id="lp-features" style={{ padding: '100px 24px', background: '#fff' }}>
         <div ref={ref3} className="lp-fade-in" style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 60 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e8f8f1', color: '#1a6b4a', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
-              <Icon icon="lucide:sparkles" size={13} color="#00A67C" /> Platform Capabilities
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FFF7ED', color: '#9A3412', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
+              <Icon icon="lucide:sparkles" size={13} color="#059669" /> Platform Capabilities
             </div>
             <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', fontWeight: 800, letterSpacing: '-0.8px', marginBottom: 14 }}>
               Enterprise-Grade Security Features
@@ -753,7 +753,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               { icon: 'lucide:file-text', title: 'Compliance & Reports', desc: 'Automated weekly and monthly reports on traffic, incidents, and maintenance.' },
             ].map(f => (
               <div key={f.title} style={{ padding: '28px', borderRadius: 16, border: '1px solid #f1f5f9', background: '#fafbfc', transition: 'all 0.2s' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#a7f3d0'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#FED7AA'; (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#f1f5f9'; (e.currentTarget as HTMLDivElement).style.transform = ''; }}
               >
                 <div style={{ marginBottom: 16 }}>
@@ -771,8 +771,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       <section id="lp-pricing" style={{ padding: '100px 24px', background: '#f8fafc' }}>
         <div ref={ref5} className="lp-fade-in" style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 60 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e8f8f1', color: '#1a6b4a', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
-              <Icon icon="lucide:tag" size={13} color="#00A67C" /> Transparent Pricing
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#FFF7ED', color: '#9A3412', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
+              <Icon icon="lucide:tag" size={13} color="#059669" /> Transparent Pricing
             </div>
             <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', fontWeight: 800, letterSpacing: '-0.8px', marginBottom: 14 }}>
               Choose the Right Plan for Your Society
@@ -843,8 +843,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 style={{
                   background: 'white',
                   borderRadius: 20,
-                  border: plan.popular ? '2px solid #00A67C' : '1px solid #e2f0ea',
-                  boxShadow: plan.popular ? '0 12px 40px rgba(0,166,124,0.18)' : '0 4px 20px rgba(0,100,60,0.06)',
+                  border: plan.popular ? '2px solid #059669' : '1px solid #F1F5F9',
+                  boxShadow: plan.popular ? '0 12px 40px rgba(5,150,105,0.18)' : '0 4px 20px rgba(5,150,105,0.06)',
                   padding: '36px 28px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -859,14 +859,14 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     top: -14,
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    background: 'linear-gradient(135deg, #00C896, #00A67C)',
+                    background: 'linear-gradient(135deg, #F97316, #EA580C)',
                     color: 'white',
                     padding: '4px 16px',
                     borderRadius: 20,
                     fontSize: 12,
                     fontWeight: 800,
                     letterSpacing: '0.5px',
-                    boxShadow: '0 4px 12px rgba(0,200,150,0.4)',
+                    boxShadow: '0 4px 12px rgba(249,115,22,0.4)',
                   }}>
                     ★ MOST POPULAR
                   </div>
@@ -890,7 +890,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32, flex: 1 }}>
                   {plan.features.map(f => (
                     <div key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13, color: '#334155' }}>
-                      <Icon icon="lucide:check-circle-2" size={16} color="#00A67C" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <Icon icon="lucide:check-circle-2" size={16} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
                       <span>{f}</span>
                     </div>
                   ))}
@@ -900,20 +900,20 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   onClick={() => openDemo(plan.id)}
                   style={{
                     width: '100%',
-                    background: plan.popular ? 'linear-gradient(135deg,#00C896,#00A67C)' : '#f8fafc',
-                    color: plan.popular ? 'white' : '#00A67C',
-                    border: plan.popular ? 'none' : '1.5px solid #00A67C',
+                    background: plan.popular ? 'linear-gradient(135deg,#F97316,#EA580C)' : '#f8fafc',
+                    color: plan.popular ? 'white' : '#059669',
+                    border: plan.popular ? 'none' : '1.5px solid #059669',
                     padding: '13px',
                     borderRadius: 12,
                     fontSize: 14,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    boxShadow: plan.popular ? '0 4px 16px rgba(0,200,150,0.35)' : 'none',
+                    boxShadow: plan.popular ? '0 4px 16px rgba(249,115,22,0.35)' : 'none',
                     transition: 'all 0.2s',
                   }}
                   onMouseEnter={e => {
                     e.currentTarget.style.transform = 'translateY(-2px)';
-                    if (!plan.popular) e.currentTarget.style.background = '#e8f8f1';
+                    if (!plan.popular) e.currentTarget.style.background = '#FFF7ED';
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.transform = '';
@@ -929,7 +929,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       </section>
 
       {/* ── STATS SECTION ── */}
-      <section id="lp-stats" style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#002c1d,#001a11)', color: 'white' }}>
+      <section id="lp-stats" style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#0C1A0C,#071207)', color: 'white' }}>
         <div ref={ref4} className="lp-fade-in" style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 32, textAlign: 'center' }}>
           {[
             { num: '500+', label: 'Societies Secured' },
@@ -938,7 +938,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
             { num: '< 5 sec', label: 'Visitor Verification' },
           ].map(s => (
             <div key={s.label}>
-              <div style={{ fontSize: 'clamp(32px,4vw,48px)', fontWeight: 900, color: '#00C896', marginBottom: 6 }}>{s.num}</div>
+              <div style={{ fontSize: 'clamp(32px,4vw,48px)', fontWeight: 900, color: '#10B981', marginBottom: 6 }}>{s.num}</div>
               <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{s.label}</div>
             </div>
           ))}
@@ -948,21 +948,21 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
       {/* ── FINAL CTA ── */}
       <section style={{ position: 'relative', overflow: 'hidden', padding: '120px 24px' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/hero_apartment.jpg), url(https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(0,50,30,0.92) 0%, rgba(0,100,60,0.85) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,50,12,0.92) 0%, rgba(5,150,105,0.85) 100%)' }} />
         <div ref={ref7} className="lp-fade-in" style={{ position: 'relative', maxWidth: 700, margin: '0 auto', textAlign: 'center', color: 'white' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(0,200,150,0.2)', color: '#a7f3d0', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 24, border: '1px solid rgba(0,200,150,0.3)' }}>
-            <Icon icon="lucide:star" size={13} color="#00C896" /> Ready to Get Started?
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(16,185,129,0.2)', color: '#FED7AA', padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 24, border: '1px solid rgba(249,115,22,0.3)' }}>
+            <Icon icon="lucide:star" size={13} color="#10B981" /> Ready to Get Started?
           </div>
           <h2 style={{ fontSize: 'clamp(30px,5vw,52px)', fontWeight: 900, letterSpacing: '-1px', lineHeight: 1.1, marginBottom: 20 }}>
-            Ready to Make Your<br />Society <span style={{ color: '#00C896' }}>Safer?</span>
+            Ready to Make Your<br />Society <span style={{ color: '#10B981' }}>Safer?</span>
           </h2>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: 'rgba(255,255,255,0.8)', marginBottom: 40 }}>
             Bring your managers, guards and residents onto one connected security platform.
           </p>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 32 }}>
-            <button onClick={openDemo} style={{ background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none', padding: '16px 36px', borderRadius: 12, fontSize: 16, fontWeight: 800, cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,200,150,0.5)', transition: 'all 0.25s', display: 'flex', alignItems: 'center', gap: 8 }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 14px 32px rgba(0,200,150,0.55)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,200,150,0.5)'; }}
+            <button onClick={openDemo} style={{ background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none', padding: '16px 36px', borderRadius: 12, fontSize: 16, fontWeight: 800, cursor: 'pointer', boxShadow: '0 8px 24px rgba(249,115,22,0.5)', transition: 'all 0.25s', display: 'flex', alignItems: 'center', gap: 8 }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 14px 32px rgba(249,115,22,0.55)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 8px 24px rgba(249,115,22,0.5)'; }}
             >
               Book a Free Demo <Icon icon="lucide:arrow-right" size={17} color="white" />
             </button>
@@ -977,7 +977,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40, marginBottom: 48 }} className="lp-footer-grid">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <div style={{ background: 'linear-gradient(135deg,#00C896,#00A67C)', padding: 8, borderRadius: 10 }}>
+                <div style={{ background: 'linear-gradient(135deg,#EA580C,#F97316)', padding: 8, borderRadius: 10 }}>
                   <Icon icon="lucide:shield-check" size={20} color="white" />
                 </div>
                 <span style={{ color: 'white', fontWeight: 800, fontSize: 18 }}>SecureGate</span>
@@ -990,7 +990,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               <h5 style={{ color: 'white', fontSize: 14, fontWeight: 700, marginBottom: 18 }}>Solutions</h5>
               {['Manager Portal', 'Guard App', 'Resident App', 'Pass System'].map(s => (
                 <div key={s} style={{ fontSize: 14, color: '#64748b', marginBottom: 12, cursor: 'pointer', transition: 'color 0.2s' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#00C896'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#10B981'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.color = '#64748b'; }}
                   onClick={openDemo}
                 >{s}</div>
@@ -1000,7 +1000,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               <h5 style={{ color: 'white', fontSize: 14, fontWeight: 700, marginBottom: 18 }}>Features</h5>
               {['Gate Passes', 'SOS Alerts', 'Parking Management', 'Complaints'].map(s => (
                 <div key={s} style={{ fontSize: 14, color: '#64748b', marginBottom: 12, cursor: 'pointer', transition: 'color 0.2s' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#00C896'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#10B981'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.color = '#64748b'; }}
                   onClick={openDemo}
                 >{s}</div>
@@ -1010,7 +1010,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               <h5 style={{ color: 'white', fontSize: 14, fontWeight: 700, marginBottom: 18 }}>Get Started</h5>
               {['Book a Demo', 'Manager Sign In', 'Contact Support'].map(s => (
                 <div key={s} style={{ fontSize: 14, color: '#64748b', marginBottom: 12, cursor: 'pointer', transition: 'color 0.2s' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#00C896'; }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.color = '#10B981'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.color = '#64748b'; }}
                   onClick={s === 'Manager Sign In' ? onGoToLogin : openDemo}
                 >{s}</div>
@@ -1019,7 +1019,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
           </div>
           <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
             <div style={{ fontSize: 13 }}>© {new Date().getFullYear()} SecureGate. All rights reserved.</div>
-            <div style={{ fontSize: 13, color: '#00C896', fontWeight: 600 }}>Safe • Smart • Connected • Modern</div>
+            <div style={{ fontSize: 13, color: '#10B981', fontWeight: 600 }}>Safe • Smart • Connected • Modern</div>
           </div>
         </div>
       </footer>
@@ -1031,10 +1031,10 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
             <div style={{ padding: '50px 40px', textAlign: 'center' }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
                 <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg,#f0fdf8,#dcfcec)', border: '2px solid #a7e8cc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon icon="lucide:check-circle-2" size={40} color="#00A67C" />
+                  <Icon icon="lucide:check-circle-2" size={40} color="#059669" />
                 </div>
               </div>
-              <div style={{ display: 'inline-block', background: '#e8f8f1', color: '#00A67C', padding: '4px 14px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>
+              <div style={{ display: 'inline-block', background: '#FFF7ED', color: '#059669', padding: '4px 14px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>
                 ✓ Payment Verified & Demo Activated
               </div>
               <h3 style={{ fontSize: 24, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>1-Month Demo Trial Active!</h3>
@@ -1042,7 +1042,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 Thank you! Your trial request for <strong style={{ color: '#0f172a' }}>{paymentSuccessInfo?.society || demoForm.societyName || 'your society'}</strong> has been registered.
               </p>
 
-              <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 12, padding: '12px 16px', marginBottom: 20, textAlign: 'center', color: '#065f46', fontSize: 13.5, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              <div style={{ background: '#ecfdf5', border: '1px solid #FED7AA', borderRadius: 12, padding: '12px 16px', marginBottom: 20, textAlign: 'center', color: '#065f46', fontSize: 13.5, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                 <Icon icon="lucide:clock" size={17} color="#059669" />
                 <span>Within 24 hours, you will receive your manager portal login credentials and message.</span>
               </div>
@@ -1054,7 +1054,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     Transaction & Plan Summary
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, fontSize: 13 }}>
-                    <div><span style={{ color: '#64748b' }}>Amount Paid:</span> <strong style={{ color: '#00A67C' }}>₹1.00</strong></div>
+                    <div><span style={{ color: '#64748b' }}>Amount Paid:</span> <strong style={{ color: '#059669' }}>₹1.00</strong></div>
                     <div><span style={{ color: '#64748b' }}>Trial Duration:</span> <strong>30 Days (1 Month)</strong></div>
                     <div style={{ gridColumn: '1 / -1' }}><span style={{ color: '#64748b' }}>Selected Plan:</span> <strong>{paymentSuccessInfo.plan}</strong></div>
                     <div style={{ gridColumn: '1 / -1', fontSize: 12, color: '#94a3b8' }}>Razorpay Payment ID: <code>{paymentSuccessInfo.paymentId}</code></div>
@@ -1063,7 +1063,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               )}
 
               <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-                <button onClick={() => setDemoOpen(false)} style={{ background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none', padding: '13px 32px', borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>
+                <button onClick={() => setDemoOpen(false)} style={{ background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none', padding: '13px 32px', borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>
                   Done
                 </button>
                 <button onClick={() => { setDemoOpen(false); onGoToLogin(); }} style={{ background: '#f1f5f9', color: '#334155', border: 'none', padding: '13px 24px', borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
@@ -1089,8 +1089,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                 
                 {/* Demo Trial Activation Banner */}
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(0, 200, 150, 0.08), rgba(0, 166, 124, 0.12))',
-                  border: '1.5px solid rgba(0, 200, 150, 0.3)',
+                  background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.12))',
+                  border: '1.5px solid rgba(249, 115, 22, 0.3)',
                   borderRadius: 14,
                   padding: '14px 18px',
                   display: 'flex',
@@ -1099,27 +1099,27 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   gap: 12,
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ background: '#00A67C', color: 'white', borderRadius: '50%', width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15, flexShrink: 0 }}>
+                    <div style={{ background: '#059669', color: 'white', borderRadius: '50%', width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 15, flexShrink: 0 }}>
                       ₹
                     </div>
                     <div>
                       <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
-                        1-Month Demo Trial Fee: <span style={{ color: '#00A67C', fontSize: 16, fontWeight: 800 }}>₹1.00</span>
+                        1-Month Demo Trial Fee: <span style={{ color: '#059669', fontSize: 16, fontWeight: 800 }}>₹1.00</span>
                       </div>
                       <div style={{ fontSize: 11, color: '#64748b' }}>
                         Full access for 30 days · Then configured per your selected plan
                       </div>
                     </div>
                   </div>
-                  <div style={{ background: '#00A67C', color: 'white', fontSize: 10, fontWeight: 800, padding: '4px 8px', borderRadius: 6, letterSpacing: '0.3px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                  <div style={{ background: '#059669', color: 'white', fontSize: 10, fontWeight: 800, padding: '4px 8px', borderRadius: 6, letterSpacing: '0.3px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
                     30-Day Trial
                   </div>
                 </div>
 
                 {/* 1. Society Information */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#00A67C', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Icon icon="lucide:building-2" size={14} color="#00A67C" /> Society Information
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#059669', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon icon="lucide:building-2" size={14} color="#059669" /> Society Information
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }} className="lp-form-grid">
                     <div style={{ gridColumn: '1 / -1' }}>
@@ -1241,8 +1241,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
 
                 {/* 2. Manager / Contact Details */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#00A67C', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Icon icon="lucide:user-circle-2" size={14} color="#00A67C" /> Contact Information
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#059669', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon icon="lucide:user-circle-2" size={14} color="#059669" /> Contact Information
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }} className="lp-form-grid">
                     <div style={{ gridColumn: '1 / -1' }}>
@@ -1318,19 +1318,19 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
 
                 {/* 3. Verification Document (Aadhaar Card / ID Proof / Society Deed) */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#00A67C', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Icon icon="lucide:file-badge" size={14} color="#00A67C" /> Verification Document (Aadhaar / ID Proof)
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#059669', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon icon="lucide:file-badge" size={14} color="#059669" /> Verification Document (Aadhaar / ID Proof)
                   </div>
 
                   <div
                     style={{
-                      border: '1.5px dashed ' + (demoForm.documentUrl ? '#00A67C' : isDraggingDoc ? '#00A67C' : '#cbd5e1'),
+                      border: '1.5px dashed ' + (demoForm.documentUrl ? '#059669' : isDraggingDoc ? '#059669' : '#cbd5e1'),
                       borderRadius: 12,
                       padding: '16px',
                       background: demoForm.documentUrl
-                        ? 'rgba(0, 200, 150, 0.05)'
+                        ? 'rgba(16, 185, 129, 0.05)'
                         : isDraggingDoc
-                        ? 'rgba(0, 200, 150, 0.08)'
+                        ? 'rgba(16, 185, 129, 0.08)'
                         : '#f8fafc',
                       transition: 'all 0.2s',
                     }}
@@ -1354,8 +1354,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                     {demoForm.documentUrl ? (
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(0, 200, 150, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#00A67C' }}>
-                            <Icon icon="lucide:file-check" size={20} color="#00A67C" />
+                          <div style={{ width: 38, height: 38, borderRadius: 10, background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#059669' }}>
+                            <Icon icon="lucide:file-check" size={20} color="#059669" />
                           </div>
                           <div>
                             <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1429,8 +1429,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                           userSelect: 'none',
                         }}
                       >
-                        <div style={{ width: 42, height: 42, borderRadius: '50%', background: 'rgba(0, 166, 124, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
-                          <Icon icon={docUploading ? 'lucide:loader-2' : 'lucide:upload-cloud'} size={22} color="#00A67C" />
+                        <div style={{ width: 42, height: 42, borderRadius: '50%', background: 'rgba(5, 150, 105, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
+                          <Icon icon={docUploading ? 'lucide:loader-2' : 'lucide:upload-cloud'} size={22} color="#059669" />
                         </div>
                         <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b' }}>
                           {docUploading ? 'Uploading document...' : 'Upload Aadhaar Card / Society Document'}
@@ -1460,8 +1460,8 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
 
                 {/* 4. Scheduling & Requirements */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#00A67C', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Icon icon="lucide:calendar" size={14} color="#00A67C" /> Preferred Schedule & Plan Selection
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#059669', letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon icon="lucide:calendar" size={14} color="#059669" /> Preferred Schedule & Plan Selection
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }} className="lp-form-grid">
                     <div style={{ gridColumn: '1 / -1' }}>
@@ -1511,14 +1511,14 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   </div>
                 )}
 
-                <button type="submit" disabled={demoLoading} style={{ background: 'linear-gradient(135deg,#00C896,#00A67C)', color: 'white', border: 'none', padding: '14px', borderRadius: 12, fontSize: 15, fontWeight: 700, cursor: demoLoading ? 'not-allowed' : 'pointer', opacity: demoLoading ? 0.7 : 1, boxShadow: '0 6px 18px rgba(0,200,150,0.35)', marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                <button type="submit" disabled={demoLoading} style={{ background: 'linear-gradient(135deg,#EA580C,#F97316)', color: 'white', border: 'none', padding: '14px', borderRadius: 12, fontSize: 15, fontWeight: 700, cursor: demoLoading ? 'not-allowed' : 'pointer', opacity: demoLoading ? 0.7 : 1, boxShadow: '0 6px 18px rgba(249,115,22,0.35)', marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                   <Icon icon="lucide:credit-card" size={18} color="white" />
                   {demoLoading ? 'Connecting to Razorpay...' : 'Pay ₹1.00 & Activate 1-Month Demo Trial →'}
                 </button>
 
                 <div style={{ textAlign: 'center', fontSize: 13, color: '#64748b' }}>
                   Already have an account?{' '}
-                  <button type="button" onClick={() => { setDemoOpen(false); onGoToLogin(); }} style={{ background: 'none', border: 'none', color: '#00A67C', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}>Sign In to Portal →</button>
+                  <button type="button" onClick={() => { setDemoOpen(false); onGoToLogin(); }} style={{ background: 'none', border: 'none', color: '#059669', fontWeight: 700, cursor: 'pointer', fontSize: 13 }}>Sign In to Portal →</button>
                 </div>
               </form>
             </>

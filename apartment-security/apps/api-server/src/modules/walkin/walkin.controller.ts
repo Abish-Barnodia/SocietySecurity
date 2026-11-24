@@ -77,6 +77,14 @@ export const requestWalkin = async (req: Request, res: Response, next: NextFunct
       vehicleNumber,
       gatePhotoUrl: finalPhotoUrl
     });
+    io?.to(`property:${targetUnit.propertyId}`).emit('walkin_request', {
+      entryId: entry.id,
+      visitorName,
+      purpose,
+      vehicleNumber,
+      gatePhotoUrl: finalPhotoUrl
+    });
+    io?.to(`property:${targetUnit.propertyId}`).emit('entry:new', entry);
 
     // Both run after the resident-facing notification (above), not before —
     // neither is needed for it, and auditLog already swallows its own errors.
@@ -142,7 +150,7 @@ export const respondWalkin = async (req: Request, res: Response, next: NextFunct
 
     if (!req.user!.unitId) return next(new AppError('Resident context not found', 404));
 
-    const entry = await prisma.entry.findUnique({ where: { id }, include: { walkinApproval: true } });
+    const entry = await prisma.entry.findUnique({ where: { id }, include: { walkinApproval: true, unit: true } });
     if (!entry) return next(new AppError('Entry not found', 404));
 
     if (entry.unitId !== req.user!.unitId) {
@@ -204,6 +212,10 @@ export const respondWalkin = async (req: Request, res: Response, next: NextFunct
     // unit-room broadcast visitorApprovalTimeout.job.ts already uses for the
     // timeout case, which this endpoint was missing entirely.
     io?.to(`unit_${entry.unitId}`).emit('walkin_resolved', { entryId: entry.id, status });
+    if (entry.unit?.propertyId) {
+      io?.to(`property:${entry.unit.propertyId}`).emit('walkin_resolved', { entryId: entry.id, status });
+      io?.to(`property:${entry.unit.propertyId}`).emit('entry:update', { id: entry.id, status });
+    }
 
     const householdUsers = await prisma.user.findMany({
       where: { resident: { unitId: entry.unitId } },
@@ -234,7 +246,7 @@ export const callResident = async (req: Request, res: Response, next: NextFuncti
     const guardId = req.user!.guardId;
     if (!guardId) return next(new AppError('Guard profile not found', 404));
 
-    const entry = await prisma.entry.findUnique({ where: { id }, include: { walkinApproval: true } });
+    const entry = await prisma.entry.findUnique({ where: { id }, include: { walkinApproval: true, unit: true } });
     if (!entry) return next(new AppError('Entry not found', 404));
     if (entry.guardId !== guardId) return next(new AppError('Unauthorized: not your entry', 403));
     if (!entry.walkinApproval || entry.walkinApproval.decision !== 'TIMEOUT') {

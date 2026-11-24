@@ -214,6 +214,16 @@ function ComplianceDashboardTab() {
 const ReportsCompliance: React.FC = () => {
   const [tab, setTab] = useState<'monthly' | 'audit' | 'compliance'>('monthly');
 
+  const societyName = (() => {
+    try {
+      const selected = JSON.parse(localStorage.getItem('selectedSociety') || '{}');
+      if (selected?.name) return selected.name;
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (user?.manager?.property?.name) return user.manager.property.name;
+    } catch {}
+    return 'your society';
+  })();
+
   const tabs: { key: typeof tab; label: string; icon: React.ReactNode }[] = [
     { key: 'monthly', label: 'Monthly Reports', icon: <Icon name="file-text" size={15} /> },
     { key: 'audit', label: 'Audit Trail', icon: <Icon name="clipboard-list" size={15} /> },
@@ -224,7 +234,7 @@ const ReportsCompliance: React.FC = () => {
     <div>
       <div className="page-header">
         <h1 className="page-title">Reports & Compliance</h1>
-        <p className="page-subtitle">Monthly operations reports, full audit trail, and live compliance metrics for Greenwood Towers</p>
+        <p className="page-subtitle">Monthly operations reports, full audit trail, and live compliance metrics for {societyName}</p>
       </div>
 
       <div style={{ display: 'inline-flex', gap: 4, marginBottom: 24, background: '#F1F5F9', padding: 4, borderRadius: 8 }}>

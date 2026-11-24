@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { io as connectSocket } from 'socket.io-client';
 import { API_BASE } from './config';
 import Icon from './Icon';
 
@@ -14,6 +15,16 @@ const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ onNavigat
   const [guardPosts, setGuardPosts] = useState<any[]>([]);
   const [activityFeed, setActivityFeed] = useState<any[]>([]);
   const [pendingApprovals, setPendingApprovals] = useState<any[]>([]);
+
+  const societyName = (() => {
+    try {
+      const selected = JSON.parse(localStorage.getItem('selectedSociety') || '{}');
+      if (selected?.name) return selected.name;
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (user?.manager?.property?.name) return user.manager.property.name;
+    } catch {}
+    return 'your society';
+  })();
 
   // --- Fetch Backend Data ---
   const fetchData = async () => {
@@ -79,7 +90,67 @@ const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ onNavigat
   useEffect(() => {
     fetchData();
     const interval = setInterval(fetchData, 30000); // Auto-refresh 30s
-    return () => clearInterval(interval);
+
+    const token = getAuthToken();
+    const socketUrl = API_BASE.replace(/\/api\/v1\/?$/, '');
+    const socket = connectSocket(socketUrl, {
+      auth: { token },
+      transports: ['websocket'],
+    });
+
+    socket.on('entry:new', (newEntry: any) => {
+      setActivityFeed((prev) => [newEntry, ...prev.filter((e) => e.id !== newEntry.id)]);
+      setStats((prev: any) => prev ? {
+        ...prev,
+        totalEntriesToday: (parseInt(prev.totalEntriesToday || '0', 10) + 1).toString(),
+        activeVisitors: (parseInt(prev.activeVisitors || '0', 10) + 1).toString(),
+      } : prev);
+    });
+
+    socket.on('entry:exit', (exitData: any) => {
+      setActivityFeed((prev) => prev.map((e) => e.id === exitData.id ? { ...e, exitAt: exitData.exitAt } : e));
+      setStats((prev: any) => prev ? {
+        ...prev,
+        activeVisitors: Math.max(0, parseInt(prev.activeVisitors || '0', 10) - 1).toString(),
+      } : prev);
+    });
+
+    socket.on('entry:update', (updated: any) => {
+      setActivityFeed((prev) => prev.map((e) => e.id === updated.id ? { ...e, ...updated } : e));
+    });
+
+    socket.on('walkin_request', (walkin: any) => {
+      setPendingApprovals((prev) => [walkin, ...prev.filter((w) => w.id !== walkin.entryId && w.id !== walkin.id)]);
+      setStats((prev: any) => prev ? {
+        ...prev,
+        pendingWalkins: (parseInt(prev.pendingWalkins || '0', 10) + 1).toString(),
+      } : prev);
+    });
+
+    socket.on('walkin_resolved', (resolved: any) => {
+      setPendingApprovals((prev) => prev.filter((w) => w.id !== resolved.entryId && w.entryId !== resolved.entryId));
+      setStats((prev: any) => prev ? {
+        ...prev,
+        pendingWalkins: Math.max(0, parseInt(prev.pendingWalkins || '0', 10) - 1).toString(),
+      } : prev);
+    });
+
+    socket.on('new_alert', (newAlert: any) => {
+      setAlerts((prev) => [newAlert, ...prev.filter((a) => a.id !== newAlert.id)]);
+      setStats((prev: any) => prev ? {
+        ...prev,
+        openIncidents: (parseInt(prev.openIncidents || '0', 10) + 1).toString(),
+      } : prev);
+    });
+
+    socket.on('alert_updated', (updatedAlert: any) => {
+      setAlerts((prev) => prev.map((a) => a.id === updatedAlert.id ? { ...a, ...updatedAlert } : a));
+    });
+
+    return () => {
+      clearInterval(interval);
+      socket.disconnect();
+    };
   }, []);
 
   // --- Derived Computed Data ---
@@ -245,7 +316,7 @@ const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ onNavigat
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <div>
           <h1 className="page-title">Unified Operations Dashboard</h1>
-          <p className="page-subtitle">Live overview of guard posts, resident activity, visitor movements, and alerts across Greenwood Towers</p>
+          <p className="page-subtitle">Live overview of guard posts, resident activity, visitor movements, and alerts across {societyName}</p>
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <span style={{ fontSize: 12, color: 'var(--text-muted)', backgroundColor: '#F1F5F9', padding: '4px 8px', borderRadius: 4 }}>
@@ -478,7 +549,7 @@ const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ onNavigat
                         <td style={{ padding: '12px 20px', color: 'var(--text-muted)' }}>{visitor.entryPoint?.name || 'Main Gate'}</td>
                         <td style={{ padding: '12px 20px', color: 'var(--text-muted)' }}>{new Date(visitor.createdAt || visitor.entryAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
                         <td style={{ padding: '12px 20px' }}>
-                          <span style={{ color: '#059669', fontWeight: 500 }}>Inside</span>
+                          <span style={{ color: visitor.exitAt ? 'var(--text-muted)' : '#059669', fontWeight: 500 }}>{visitor.exitAt ? 'Exited' : 'Inside'}</span>
                         </td>
                       </tr>
                     ))

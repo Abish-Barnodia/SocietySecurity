@@ -323,6 +323,10 @@ export const logEntry = async (req: Request, res: Response, next: NextFunction) 
 
     await assignParkingSlot(entry.id, guard.propertyId, vehicleNumber);
     await auditLog(req.user!.userId, 'LOG_ENTRY', 'Entry', entry.id);
+
+    // ponytail: Broadcast real-time entry to manager dashboard
+    io?.to(`property:${guard.propertyId}`).emit('entry:new', { ...entry, ...enriched });
+
     return sendSuccess(res, 201, `Entry logged as ${status}`, { ...entry, ...enriched });
   } catch (err) { next(err); }
 };
@@ -380,6 +384,13 @@ export const logExit = async (req: Request, res: Response, next: NextFunction) =
       unitNumber: entry.unit?.unitNumber,
       tower: entry.unit?.tower,
     });
+
+    if (entry.unit?.propertyId) {
+      io?.to(`property:${entry.unit.propertyId}`).emit('entry:exit', {
+        id,
+        exitAt: exitTime.toISOString(),
+      });
+    }
 
     const { triggerAlert } = await import('../../utils/alert.util');
     if (entry.unit?.residents && entry.unit.residents.length > 0) {
@@ -492,14 +503,21 @@ export const getAllEntries = async (req: Request, res: Response, next: NextFunct
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string) || 20));
     const skip = (page - 1) * limit;
 
+    const propertyId = req.user?.propertyId;
+    if (!propertyId && req.user?.role !== 'SUPER_ADMIN') {
+      return next(new AppError('Property context not found', 404));
+    }
+    const where: any = propertyId ? { unit: { propertyId } } : {};
+
     const [entries, total] = await prisma.$transaction([
       prisma.entry.findMany({
-        include: { unit: true, guard: true, pass: true },
+        where,
+        include: { unit: true, guard: true, pass: true, entryPoint: true },
         orderBy: { entryAt: 'desc' },
         skip,
         take: limit,
       }),
-      prisma.entry.count(),
+      prisma.entry.count({ where }),
     ]);
 
     return sendSuccess(res, 200, 'All entries fetched', {

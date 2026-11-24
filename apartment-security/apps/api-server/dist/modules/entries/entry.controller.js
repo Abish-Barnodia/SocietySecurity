@@ -329,6 +329,8 @@ const logEntry = async (req, res, next) => {
         }
         await (0, parking_util_1.assignParkingSlot)(entry.id, guard.propertyId, vehicleNumber);
         await (0, audit_util_1.auditLog)(req.user.userId, 'LOG_ENTRY', 'Entry', entry.id);
+        // ponytail: Broadcast real-time entry to manager dashboard
+        server_1.io?.to(`property:${guard.propertyId}`).emit('entry:new', { ...entry, ...enriched });
         return (0, response_util_1.sendSuccess)(res, 201, `Entry logged as ${status}`, { ...entry, ...enriched });
     }
     catch (err) {
@@ -384,6 +386,12 @@ const logExit = async (req, res, next) => {
             unitNumber: entry.unit?.unitNumber,
             tower: entry.unit?.tower,
         });
+        if (entry.unit?.propertyId) {
+            server_1.io?.to(`property:${entry.unit.propertyId}`).emit('entry:exit', {
+                id,
+                exitAt: exitTime.toISOString(),
+            });
+        }
         const { triggerAlert } = await Promise.resolve().then(() => __importStar(require('../../utils/alert.util')));
         if (entry.unit?.residents && entry.unit.residents.length > 0) {
             await triggerAlert({
@@ -505,14 +513,20 @@ const getAllEntries = async (req, res, next) => {
         const page = Math.max(1, parseInt(req.query.page) || 1);
         const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 20));
         const skip = (page - 1) * limit;
+        const propertyId = req.user?.propertyId;
+        if (!propertyId && req.user?.role !== 'SUPER_ADMIN') {
+            return next(new error_middleware_1.AppError('Property context not found', 404));
+        }
+        const where = propertyId ? { unit: { propertyId } } : {};
         const [entries, total] = await prisma_1.prisma.$transaction([
             prisma_1.prisma.entry.findMany({
-                include: { unit: true, guard: true, pass: true },
+                where,
+                include: { unit: true, guard: true, pass: true, entryPoint: true },
                 orderBy: { entryAt: 'desc' },
                 skip,
                 take: limit,
             }),
-            prisma_1.prisma.entry.count(),
+            prisma_1.prisma.entry.count({ where }),
         ]);
         return (0, response_util_1.sendSuccess)(res, 200, 'All entries fetched', {
             entries,

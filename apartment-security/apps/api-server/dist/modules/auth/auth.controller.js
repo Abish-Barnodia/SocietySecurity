@@ -49,19 +49,26 @@ const logger_util_1 = require("../../utils/logger.util");
 const managerPortalLock_util_1 = require("../../utils/managerPortalLock.util");
 const supabaseAuth_util_1 = require("../../utils/supabaseAuth.util");
 const email_service_1 = require("../../utils/email.service");
-// ponytail: In-memory cache + HTTP cache headers so public societies load in <1ms without DB roundtrips
+// ponytail: In-memory cache + instant invalidation on approvals so public societies load in <1ms without stale delays
 let cachedSocieties = null;
 let cacheExpiry = 0;
-const invalidateSocietiesCache = () => {
+const invalidateSocietiesCache = async () => {
     cachedSocieties = null;
     cacheExpiry = 0;
+    try {
+        const { redis } = await Promise.resolve().then(() => __importStar(require('../../config/redis')));
+        await redis.del('public:societies');
+    }
+    catch { }
 };
 exports.invalidateSocietiesCache = invalidateSocietiesCache;
 const getPublicSocieties = async (req, res, next) => {
     try {
         const now = Date.now();
-        // Cache in client browser for 60s, stale-while-revalidate for 5 minutes
-        res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+        // ponytail: no-cache so browsers and mobile apps never serve stale cached society lists after superadmin approval
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
         if (cachedSocieties && now < cacheExpiry) {
             return (0, response_util_1.sendSuccess)(res, 200, 'Societies retrieved successfully', cachedSocieties);
         }
@@ -70,7 +77,7 @@ const getPublicSocieties = async (req, res, next) => {
             const redisCached = await redis.get('public:societies');
             if (redisCached) {
                 cachedSocieties = JSON.parse(redisCached);
-                cacheExpiry = now + 60 * 1000;
+                cacheExpiry = now + 10 * 1000;
                 return (0, response_util_1.sendSuccess)(res, 200, 'Societies retrieved successfully', cachedSocieties);
             }
         }
@@ -90,10 +97,10 @@ const getPublicSocieties = async (req, res, next) => {
             orderBy: { name: 'asc' },
         });
         cachedSocieties = societies;
-        cacheExpiry = now + 60 * 1000;
+        cacheExpiry = now + 10 * 1000;
         try {
             const { redis } = await Promise.resolve().then(() => __importStar(require('../../config/redis')));
-            await redis.set('public:societies', JSON.stringify(societies), 'EX', 300);
+            await redis.set('public:societies', JSON.stringify(societies), 'EX', 30);
         }
         catch { }
         return (0, response_util_1.sendSuccess)(res, 200, 'Societies retrieved successfully', societies);

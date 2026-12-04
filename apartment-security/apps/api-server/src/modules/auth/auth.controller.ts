@@ -784,19 +784,9 @@ export const registerResidentPublic = async (req: Request, res: Response, next: 
         where: { name: { contains: societyName, mode: 'insensitive' } },
       });
     }
+    // ponytail: never silently attach a registering resident to a random first property
     if (!property) {
-      property = await prisma.property.findFirst();
-    }
-    if (!property) {
-      property = await prisma.property.create({
-        data: {
-          name: societyName || 'Aban Humming Bees',
-          address: 'Address',
-          city: city || 'Bengaluru',
-          pincode: '560001',
-          totalUnits: 100,
-        },
-      });
+      return next(new AppError('Selected society was not found. Please choose a valid society.', 400));
     }
 
     // 3. Resolve Unit

@@ -1,9 +1,25 @@
 import request from 'supertest';
 import express from 'express';
 import { errorHandler } from '../middlewares/error.middleware';
-import { domesticWorkerRouter } from '../modules/domesticWorkers/domesticWorker.routes';
 import { createWorkerSchema, updateWorkerSchema } from '../modules/domesticWorkers/domesticWorker.schema';
 import { signAccessToken } from '../utils/jwt.util';
+
+// ponytail: stub redis and prisma user lookup so route-gating unit tests run without live DB/Redis
+jest.mock('../config/redis', () => ({ redis: { get: jest.fn().mockResolvedValue(null), setex: jest.fn().mockResolvedValue('OK') } }));
+jest.mock('../config/prisma', () => ({
+  prisma: {
+    user: {
+      findUnique: jest.fn().mockResolvedValue({
+        isActive: true,
+        resident: { id: 'res-1', unitId: 'unit-1', unit: { propertyId: 'prop-1' } },
+        guard: { id: 'guard-1', propertyId: 'prop-1' },
+      }),
+    },
+  },
+}));
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { domesticWorkerRouter } = require('../modules/domesticWorkers/domesticWorker.routes');
 
 function buildTestApp() {
   const app = express();

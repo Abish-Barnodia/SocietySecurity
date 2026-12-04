@@ -6,6 +6,14 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.manik098steam.guardapp",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Guard App needs camera access to scan visitor QR codes and capture gate photos.",
+        "NSMicrophoneUsageDescription": "Guard App needs microphone access to record voice notes and gate communications."
+      }
+    },
     "extra": {
       "eas": {
         "projectId": "e3cde75a-a25d-4294-827e-3ccb5d23ff76"

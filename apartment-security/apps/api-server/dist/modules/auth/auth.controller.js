@@ -740,19 +740,9 @@ const registerResidentPublic = async (req, res, next) => {
                 where: { name: { contains: societyName, mode: 'insensitive' } },
             });
         }
+        // ponytail: never silently attach a registering resident to a random first property
         if (!property) {
-            property = await prisma_1.prisma.property.findFirst();
-        }
-        if (!property) {
-            property = await prisma_1.prisma.property.create({
-                data: {
-                    name: societyName || 'Aban Humming Bees',
-                    address: 'Address',
-                    city: city || 'Bengaluru',
-                    pincode: '560001',
-                    totalUnits: 100,
-                },
-            });
+            return next(new error_middleware_1.AppError('Selected society was not found. Please choose a valid society.', 400));
         }
         // 3. Resolve Unit
         const formattedTower = (tower || 'Block A').trim();

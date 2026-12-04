@@ -18,7 +18,8 @@ export function isKnownOrigin(origin: string): boolean {
 
   try {
     const { hostname } = new URL(origin);
-    if (hostname.endsWith('.vercel.app')) return true;
+    // ponytail: restrict Vercel wildcard to this project's prod + preview deployments
+    if (/^society-security(-[a-z0-9-]+)?\.vercel\.app$/.test(hostname)) return true;
   } catch {}
 
   const customOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean);

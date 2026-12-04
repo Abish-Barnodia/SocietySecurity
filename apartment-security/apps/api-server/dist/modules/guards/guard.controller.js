@@ -374,9 +374,9 @@ const createGuard = async (req, res, next) => {
         const { name, phone, email, password, status, shift, post, dateOfJoining, photoUrl } = req.body;
         const badgeNumber = req.body.badgeNumber.toUpperCase();
         const nameUpper = name.toUpperCase();
-        // We assume the admin creating the guard belongs to a property
+        // ponytail: never fall back to prisma.property.findFirst() across tenants
         const manager = await prisma_1.prisma.manager.findUnique({ where: { userId: req.user.userId } });
-        const propertyId = manager ? manager.propertyId : (await prisma_1.prisma.property.findFirst())?.id;
+        const propertyId = manager?.propertyId || (req.user.role === 'SUPER_ADMIN' ? req.body.propertyId : req.user.propertyId);
         if (!propertyId)
             return next(new error_middleware_1.AppError('No property found to associate guard', 400));
         // Badge numbers are normalized to uppercase above so "SEC-005" and

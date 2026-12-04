@@ -103,6 +103,7 @@ export const Societies: React.FC = () => {
     }
   };
 
+  const [createdResult, setCreatedResult] = useState<any>(null);
   const [copied, setCopied] = useState(false);
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [emailSentSuccess, setEmailSentSuccess] = useState(false);

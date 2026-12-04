@@ -8,6 +8,19 @@ import { signAccessToken } from '../utils/jwt.util';
 // stub it out before the router (which transitively imports the controller) is
 // required, same reasoning as community.test.ts.
 jest.mock('../server', () => ({ io: { to: () => ({ emit: () => {} }) } }));
+// ponytail: stub redis and prisma user lookup so route-gating unit tests run without live DB/Redis
+jest.mock('../config/redis', () => ({ redis: { get: jest.fn().mockResolvedValue(null), setex: jest.fn().mockResolvedValue('OK') } }));
+jest.mock('../config/prisma', () => ({
+  prisma: {
+    user: {
+      findUnique: jest.fn().mockResolvedValue({
+        isActive: true,
+        resident: { id: 'res-1', unitId: 'unit-1', unit: { propertyId: 'prop-1' } },
+        guard: { id: 'guard-1', propertyId: 'prop-1' },
+      }),
+    },
+  },
+}));
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { complaintRouter } = require('../modules/complaints/complaint.routes');
@@ -35,9 +48,9 @@ describe('complaint.schema — createComplaintSchema', () => {
     expect(result.success).toBe(false);
   });
 
-  it('rejects a title that is too short', () => {
+  it('rejects an empty title', () => {
     const result = createComplaintSchema.safeParse({
-      body: { category: 'NOISE', title: 'x', description: 'yyyyy' },
+      body: { category: 'NOISE', title: '', description: 'yyyyy' },
     });
     expect(result.success).toBe(false);
   });

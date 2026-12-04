@@ -1,37 +1,4 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
@@ -145,74 +112,7 @@ app.use('/api/v1/settings', settings_routes_1.settingsRouter);
 app.use('/api/v1/manager-accounts', managerAccounts_routes_1.managerAccountsRouter);
 app.use('/api/v1/demo-requests', demoRequest_routes_1.default);
 app.use('/api/v1/super-admin', superAdmin_routes_1.default);
-// Diagnostic: test email delivery and network connectivity directly from the deployed server
-app.get('/api/v1/test-email', async (req, res) => {
-    const dns = await Promise.resolve().then(() => __importStar(require('dns')));
-    const net = await Promise.resolve().then(() => __importStar(require('net')));
-    // Force IPv4 first in Node DNS resolution
-    if (dns.setDefaultResultOrder) {
-        dns.setDefaultResultOrder('ipv4first');
-    }
-    // 1. Resolve smtp.gmail.com IPv4
-    let ipv4Addresses = [];
-    try {
-        const addresses = await dns.promises.resolve4('smtp.gmail.com');
-        ipv4Addresses = addresses;
-    }
-    catch (e) {
-        ipv4Addresses = [`DNS error: ${e.message}`];
-    }
-    // 2. Test raw TCP connection to Gmail IPv4 on port 465 and 587
-    const testTcp = (host, port, timeoutMs = 4000) => {
-        return new Promise((resolve) => {
-            const socket = new net.Socket();
-            socket.setTimeout(timeoutMs);
-            socket.on('connect', () => {
-                socket.destroy();
-                resolve(`OPEN: Connected to ${host}:${port} successfully!`);
-            });
-            socket.on('timeout', () => {
-                socket.destroy();
-                resolve(`BLOCKED/TIMEOUT: Connection to ${host}:${port} timed out after ${timeoutMs}ms (Render firewall blocking port)`);
-            });
-            socket.on('error', (err) => {
-                socket.destroy();
-                resolve(`ERROR on ${host}:${port}: ${err.message}`);
-            });
-            socket.connect(port, host);
-        });
-    };
-    const primaryIp = ipv4Addresses[0] && !ipv4Addresses[0].startsWith('DNS') ? ipv4Addresses[0] : 'smtp.gmail.com';
-    const tcp465 = await testTcp(primaryIp, 465);
-    const tcp587 = await testTcp(primaryIp, 587);
-    // 3. Test actual email send
-    const { sendEmail } = await Promise.resolve().then(() => __importStar(require('./utils/email.service')));
-    const targetEmail = req.query.to || 'abishbarnodia2018@gmail.com';
-    let emailResult = null;
-    let emailError = null;
-    try {
-        const info = await sendEmail(targetEmail, '✅ Society Security Live Cloud Test', `Automated diagnostic test at ${new Date().toISOString()}`, `<div style="font-family:sans-serif;padding:20px"><h2 style="color:#00A67C">✅ Email System Operational</h2><p>Delivered from cloud server at <strong>${new Date().toISOString()}</strong>.</p></div>`);
-        emailResult = { success: true, messageId: info.messageId };
-    }
-    catch (err) {
-        emailError = {
-            message: err.message,
-            code: err.code,
-            command: err.command,
-            response: err.response,
-        };
-    }
-    res.json({
-        diagnostics: {
-            dns_ipv4: ipv4Addresses,
-            tcp_port_465: tcp465,
-            tcp_port_587: tcp587,
-        },
-        targetEmail,
-        emailResult,
-        emailError,
-    });
-});
+// ponytail: removed unauthenticated /api/v1/test-email diagnostic route for production security
 // 404 handler
 app.use(notFound_middleware_1.notFoundHandler);
 // Global error handler

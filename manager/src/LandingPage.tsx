@@ -123,6 +123,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [qrAppTitle, setQrAppTitle] = useState<string | null>(null);
   const [demoForm, setDemoForm] = useState<DemoForm>(emptyDemo());
   const [demoSubmitted, setDemoSubmitted] = useState(false);
   const [demoError, setDemoError] = useState('');
@@ -638,7 +639,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   { t: 'Emergency Alerts', i: 'lucide:siren' },
                   { t: 'Digital Logs', i: 'lucide:clipboard-list' },
                 ],
-                cta: 'Explore Guard App', onClick: openDemo,
+                cta: 'Explore Guard App', onClick: () => setQrAppTitle('Guard App'),
               },
               {
                 img: '/resident_app.jpg', icon: 'lucide:users', title: 'Resident App', badge: 'Mobile App',
@@ -650,7 +651,7 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
                   { t: 'Society Notices', i: 'lucide:megaphone' },
                   { t: 'Emergency Assistance', i: 'lucide:phone-call' },
                 ],
-                cta: 'Explore Resident App', onClick: openDemo,
+                cta: 'Explore Resident App', onClick: () => setQrAppTitle('Resident App'),
               },
             ].map(card => (
               <div key={card.title} className="lp-portal-card" style={{
@@ -1523,6 +1524,34 @@ const LandingPage: React.FC<{ onGoToLogin: () => void }> = ({ onGoToLogin }) => 
               </form>
             </>
           )}
+        </div>
+      </Modal>
+
+      {/* ── APP DOWNLOAD QR MODAL ── */}
+      {/* ponytail: reuse existing Modal for Guard/Resident App QR preview */}
+      <Modal open={!!qrAppTitle} onClose={() => setQrAppTitle(null)}>
+        <div style={{ background: 'white', borderRadius: 24, width: '100%', maxWidth: 400, padding: '32px 28px', textAlign: 'center', boxShadow: '0 30px 80px rgba(0,0,0,0.3)', animation: 'lpModalIn 0.25s cubic-bezier(0.16,1,0.3,1)', position: 'relative' }}>
+          <button onClick={() => setQrAppTitle(null)} style={{ position: 'absolute', top: 16, right: 16, background: '#f1f5f9', border: 'none', width: 34, height: 34, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon icon="lucide:x" size={16} color="#64748b" />
+          </button>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#ecfdf5', color: '#065f46', padding: '5px 14px', borderRadius: 20, fontSize: 12, fontWeight: 700, marginBottom: 14 }}>
+            <Icon icon="lucide:qr-code" size={14} color="#059669" /> Mobile App Access
+          </div>
+          <h3 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>{qrAppTitle}</h3>
+          <p style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.6, marginBottom: 20 }}>
+            Scan this QR code with your phone to open &amp; download the {qrAppTitle}.
+          </p>
+          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 16, padding: 16, display: 'inline-block', marginBottom: 22 }}>
+            <img src="/app_download_qr.png" alt={`${qrAppTitle} QR Code`} style={{ width: 220, height: 'auto', display: 'block', borderRadius: 8 }} />
+          </div>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+            <button onClick={() => setQrAppTitle(null)} style={{ background: '#f1f5f9', color: '#334155', border: 'none', padding: '11px 22px', borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+              Close
+            </button>
+            <button onClick={() => { setQrAppTitle(null); openDemo(); }} style={{ background: 'linear-gradient(135deg,#10B981,#059669)', color: 'white', border: 'none', padding: '11px 22px', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
+              Book a Demo →
+            </button>
+          </div>
         </div>
       </Modal>
     </div>
